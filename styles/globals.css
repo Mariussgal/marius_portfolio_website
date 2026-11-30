@@ -27,3 +27,93 @@ body {
   font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', sans-serif;
   color: var(--text-primary);
 }
+
+/* Home, desktop view: the "Recent transactions" list.
+   .tx-body is the room left under the card header, .tx-list scrolls inside it.
+   When the card is too short to show every row, the list shows as many whole
+   rows as fit at 48px or more, and the others are reached by scrolling: no
+   row is cut at the bottom edge. When every row fits, they share the full
+   height, as they did before. */
+.tx-body {
+  container-type: size;
+}
+
+/* Without container queries: rows of at least 48px, the list just scrolls. */
+.tx-list {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.tx-row {
+  flex: 1 0 48px;
+}
+
+@supports (container-type: size) {
+  .tx-list {
+    --tx-fit: 1; /* rows .tx-body has room for, set by the rules below */
+    --tx-shown: min(var(--tx-count), var(--tx-fit)); /* rows visible at rest */
+    --tx-row: calc(100cqh / var(--tx-shown));
+    flex: none;
+    height: calc(var(--tx-shown) * var(--tx-row));
+    /* 100cqh when every row fits (rows then stretch to fill it), 0 otherwise */
+    min-height: calc(100cqh * clamp(0, 1 + var(--tx-fit) - var(--tx-count), 1));
+  }
+
+  .tx-row {
+    flex-basis: var(--tx-row);
+  }
+
+  /* One step per 48px of room. Add steps if the list ever holds more than
+     six entries and should show them all on tall screens. */
+  @container (min-height: 96px)  { .tx-list { --tx-fit: 2; } }
+  @container (min-height: 144px) { .tx-list { --tx-fit: 3; } }
+  @container (min-height: 192px) { .tx-list { --tx-fit: 4; } }
+  @container (min-height: 240px) { .tx-list { --tx-fit: 5; } }
+  @container (min-height: 288px) { .tx-list { --tx-fit: 6; } }
+}
+
+/* Whole-pixel rows keep every scroll-snap position on the pixel grid. */
+@supports (height: round(down, 1px, 1px)) {
+  .tx-list {
+    --tx-row: round(down, 100cqh / var(--tx-shown), 1px);
+  }
+}
+
+/* A row draws its separator 1px below its own top edge: a transparent border,
+   then an inset line. That spare pixel keeps the separator of the first hidden
+   row out of view when display scaling (125%, 150%) rounds the row and the
+   list's bottom edge differently. .tx-body is pulled up by 1px (-mt-px) so the
+   spare pixel of the top row sits in the header's padding. */
+.tx-row {
+  border-top: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 0 var(--border);
+}
+
+/* Slim scrollbar that stays visible, so hidden rows are discoverable even
+   where the system hides scrollbars at rest. */
+.tx-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.tx-list::-webkit-scrollbar-track {
+  margin-bottom: 10px; /* keeps the thumb out of the card's rounded corner */
+}
+
+.tx-list::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 5px;
+  background-color: #D5DAE5;
+  background-clip: content-box;
+}
+
+.tx-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .tx-list {
+    scrollbar-width: thin;
+    scrollbar-color: #D5DAE5 transparent;
+  }
+}
