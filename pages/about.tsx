@@ -6,7 +6,7 @@ import {
   FaGithub, FaLinkedinIn, FaTwitter,
   FaJs, FaReact, FaNodeJs, FaGitAlt, FaPython,
   FaHtml5, FaCss3Alt, FaPhp, FaDocker, FaNpm,
-  FaEthereum,
+  FaEthereum, FaGlobe, FaRegFilePdf,
 } from 'react-icons/fa';
 import {
   SiTypescript, SiSolidity, SiChakraui, SiPrettier,
@@ -46,7 +46,7 @@ const devSkills: Skill[] = [
 ];
 
 const education = [
-  { institution: 'ESME Paris', degree: 'Third-Year General Engineering (International, English-Taught Program)', period: 'Sept. 2023 – July 2028' },
+  { institution: 'ESME Paris', degree: 'Fourth-Year General Engineering (International, English-Taught Program)', period: 'Sept. 2023 – July 2028' },
   { institution: 'RMIT Vietnam', degree: 'Semester Abroad (Ho Chi Minh)', period: 'Sept. 2026 – Jan. 2027' },
   { institution: 'Lycée Montalembert, Courbevoie', degree: 'Science Baccalaureate — Mathematics & Physics', period: 'Sept. 2020 – July 2023' },
   { institution: 'Collège Sainte Geneviève, Courbevoie', degree: 'Middle school', period: '2018 – 2020' },
@@ -55,9 +55,16 @@ const education = [
 
 const experience = [
   {
+    role: 'Soldum — Co-founder',
+    desc: 'Pre-production software for video and film. I develop features of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the content behind it. 80 sign-ups so far.',
+    period: '2026 — Present',
+    link: 'https://soldum.fr',
+    linkIcon: 'web',
+  },
+  {
     role: 'CNM Agency — Co-founder',
     desc: 'Web creation agency building digital products for startups, SMEs, and entrepreneurs — from wireframe to production.',
-    period: '2025 — Present',
+    period: 'Jan. 2026 — Present',
     link: 'https://www.linkedin.com/company/cnm-agency/',
     linkIcon: 'linkedin',
   },
@@ -92,10 +99,21 @@ const languages = [
 ];
 
 const contacts = [
-  { icon: MdMail, label: 'Email', href: 'mailto:marius.gal@esme.fr', color: '#3358d4' },
+  { icon: MdMail, label: 'Email', href: 'mailto:marius.gal05@gmail.com', color: '#3358d4' },
   { icon: FaGithub, label: 'GitHub', href: 'https://github.com/mariussgal', color: '#1e293b' },
   { icon: FaLinkedinIn, label: 'LinkedIn', href: 'https://linkedin.com/in/marius-gal', color: '#0077b5' },
   { icon: FaTwitter, label: 'Twitter', href: 'https://twitter.com/mariusgal_eth', color: '#1da1f2' },
+];
+
+const linkIcons: Record<string, React.ElementType> = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  web: FaGlobe,
+};
+
+const resumes = [
+  { label: 'Resume (EN)', href: '/cv-marius-gal.pdf' },
+  { label: 'CV (FR)', href: '/cv-marius-gal-fr.pdf' },
 ];
 
 const Row = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -109,7 +127,7 @@ const About: NextPage = () => (
   <>
     <Head>
       <title>About — Marius Gal</title>
-      <meta name="description" content="Passionate about Blockchain technology and DeFi, take a look to my recent projects" />
+      <meta name="description" content="Marius Gal, fourth-year engineering student at ESME Paris. Co-founder of Soldum and CNM Agency, ETHGlobal hackathon builder. Looking for a 4-month engineering internship from June 21, 2027." />
       <link rel="canonical" href="https://gal-marius.xyz/about" />
       <meta property="og:url" content="https://gal-marius.xyz/about" />
       <meta property="og:title" content="About — Marius Gal" />
@@ -125,6 +143,19 @@ const About: NextPage = () => (
             <h1 className="text-[36px] font-extrabold text-[#1C1E23] leading-tight tracking-tight">Marius Gal</h1>
             <p className="font-mono text-[12px] text-[#4B65FF] font-semibold tracking-widest uppercase mt-2">Engineering student</p>
           </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-5">
+          <a href="#contact"
+            className="inline-flex items-center gap-2 bg-[#EEF1FF] px-3 py-1.5 rounded-full font-mono text-[11px] font-medium text-[#4B65FF] no-underline hover:bg-[#E4E9FF] transition-colors">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#27C193] flex-shrink-0" />
+            Open to a 4-month engineering internship from June 21, 2027
+          </a>
+          {resumes.map(({ label, href }) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#4B65FF] no-underline hover:text-[#3A54E5] transition-colors">
+              <FaRegFilePdf size={14} /> {label}
+            </a>
+          ))}
         </div>
       </div>
 
@@ -155,12 +186,15 @@ const About: NextPage = () => (
                   <span className="font-mono text-[11px] font-medium text-[#8E91A0] bg-[#F5F6FA] px-2 py-0.5 rounded-md flex-shrink-0">{exp.period}</span>
                 </div>
                 <p className="text-[13px] font-medium text-[#4B4D59] mt-1.5 leading-relaxed">{exp.desc}</p>
-                {exp.link && (
-                  <a href={exp.link} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#4B65FF] no-underline hover:text-[#3A54E5] transition-colors mt-3">
-                    {exp.linkIcon === 'github' ? <FaGithub size={14} /> : <FaLinkedinIn size={14} />} View
-                  </a>
-                )}
+                {exp.link && (() => {
+                  const LinkIcon = linkIcons[exp.linkIcon ?? 'web'];
+                  return (
+                    <a href={exp.link} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#4B65FF] no-underline hover:text-[#3A54E5] transition-colors mt-3">
+                      <LinkIcon size={14} /> View
+                    </a>
+                  );
+                })()}
               </div>
             ))}
           </Row>

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cv": "node cv/build.js"
   },
   "dependencies": {
     "@chakra-ui/layout": "^2.3.1",
