@@ -19,7 +19,7 @@ declare global {
 const recentProjects = [
   {
     hash: 'soldum.fr',
-    name: 'Soldum — Pre-production software',
+    name: 'Soldum — Pre-production tool for film and video crews',
     date: '2026',
     href: 'https://soldum.fr',
   },
@@ -300,7 +300,7 @@ const Home: NextPage = () => {
             </Link>
           </div>
           <p className="font-mono text-[13px] text-[#8E91A0] max-w-[85%] leading-relaxed mt-2">
-            I build Web3 and full-stack products. Co-founder of Soldum, pre-production software for video and film.
+            I build Web3 and full-stack products. Co-founder of Soldum, a pre-production tool for film and video crews.
           </p>
         </div>
 

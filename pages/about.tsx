@@ -56,7 +56,7 @@ const education = [
 const experience = [
   {
     role: 'Soldum — Co-founder',
-    desc: 'Pre-production software for video and film. I contribute to the development of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the content behind it. 80 sign-ups so far.',
+    desc: 'A pre-production tool for film and video crews. I contribute to the development of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the content behind it. 80 sign-ups so far.',
     period: 'Sept. 2026 — Present',
     link: 'https://soldum.fr',
     linkIcon: 'web',
