@@ -296,7 +296,7 @@ const Home: NextPage = () => {
             </Link>
           </div>
           <p className="font-mono text-[13px] text-[#8E91A0] max-w-[85%] leading-relaxed mt-2">
-            I build Web3 and full-stack products. Co-founder of Soldum, pre-production software for video and film, and of the web agency CNM.
+            I build Web3 and full-stack products. Co-founder of Soldum, pre-production software for video and film.
           </p>
         </div>
 
