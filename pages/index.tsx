@@ -273,7 +273,11 @@ const Home: NextPage = () => {
       </div>
 
       {/* Desktop View */}
-      <div className="hidden md:flex flex-col h-[calc(100dvh-144px)] overflow-hidden">
+      {/* Fills the space between the top bar and the bottom nav when the window
+          is tall enough. It is a minimum height, not a fixed one: on a shorter
+          window the view keeps the height its content needs and the page
+          scrolls, so nothing ends up cut behind the bottom nav. */}
+      <div className="hidden md:flex flex-col min-h-[calc(100dvh-144px)]">
         {/* Intro Description */}
         <div className="w-full px-8 md:px-16 pt-8 pb-6 flex-shrink-0 z-10 bg-white border-b border-[#E5E9F2]">
           <div className="flex items-center justify-between mb-3">
@@ -352,7 +356,11 @@ const Home: NextPage = () => {
         </div>
 
         {/* NFT card + skills — full width, 2-col on desktop */}
-        <div className="w-full flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 px-8 md:px-16 py-2 min-h-0">
+        {/* Takes the height left over, and never less than the NFT card needs
+            (its image keeps min-h-[100px]). That minimum is what makes the page
+            scroll on short windows. The transactions list has no minimum of its
+            own: it adapts to whatever height the row ends up with. */}
+        <div className="w-full flex-auto grid grid-cols-1 md:grid-cols-2 gap-4 px-8 md:px-16 py-2">
           {/* NFT card */}
           <Link href="/mint" className="no-underline group h-full">
             <div className="h-full rounded-[20px] border border-[#E5E9F2] p-4 flex flex-col justify-between transition-all hover:shadow-[0_8px_32px_rgba(0,0,0,0.04)] hover:-translate-y-1">
