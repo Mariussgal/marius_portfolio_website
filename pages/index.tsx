@@ -2,7 +2,7 @@ import type { NextPage } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
 import { useToast } from '@chakra-ui/react';
 import { useAccount, useGasPrice } from 'wagmi';
 import { formatUnits } from 'viem';
@@ -372,39 +372,47 @@ const Home: NextPage = () => {
 
           {/* Recent Transactions */}
           <div className="flex flex-col h-full min-h-0 rounded-[20px] border border-[#E5E9F2] overflow-hidden bg-white shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E9F2] flex-shrink-0">
+            <div className="flex items-center justify-between px-5 py-3 flex-shrink-0">
               <p className="font-mono text-[11px] text-[#8E91A0] uppercase tracking-wider font-semibold">Recent transactions</p>
               <Link href="/projects" className="font-mono text-[11px] font-medium text-[#4B65FF] no-underline hover:text-[#3A54E5] transition-colors">
                 View all →
               </Link>
             </div>
-            <div className="flex-1 flex flex-col">
-              {recentProjects.map((tx, i) => (
-                <motion.a
-                  key={tx.hash}
-                  href={tx.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07, duration: 0.3 }}
-                  className={`flex-1 flex items-center gap-3 px-5 py-2 no-underline hover:bg-[#F5F6FA] transition-colors
-                  ${i < recentProjects.length - 1 ? 'border-b border-[#E5E9F2]' : ''}`}
-                >
+            {/* The list scrolls inside the card when it is too short for every row.
+                Sizing and separators live in styles/globals.css (.tx-body,
+                .tx-list, .tx-row). Each row draws the line above itself, so the
+                line under the header belongs to whichever row is at the top. */}
+            <div className="tx-body flex-1 min-h-0 -mt-px flex flex-col">
+              <div
+                className="tx-list flex flex-col overflow-y-auto snap-y snap-mandatory"
+                style={{ '--tx-count': recentProjects.length } as CSSProperties}
+              >
+                {recentProjects.map((tx, i) => (
+                  <motion.a
+                    key={tx.hash}
+                    href={tx.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.07, duration: 0.3 }}
+                    className="tx-row snap-start flex items-center gap-3 px-5 no-underline hover:bg-[#F5F6FA] transition-colors"
+                  >
 
 
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-medium text-[#1C1E23] truncate">{tx.name}</p>
-                    <p className="font-mono text-[10px] text-[#8E91A0] mt-0.5">{tx.hash}</p>
-                  </div>
+                    {/* Info */}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[13px] font-medium text-[#1C1E23] truncate">{tx.name}</p>
+                      <p className="font-mono text-[10px] text-[#8E91A0] mt-0.5">{tx.hash}</p>
+                    </div>
 
-                  {/* date */}
-                  <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                    <span className="font-mono text-[10px] font-medium text-[#8E91A0] bg-[#F5F6FA] px-2 py-0.5 rounded-md">{tx.date}</span>
-                  </div>
-                </motion.a>
-              ))}
+                    {/* date */}
+                    <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                      <span className="font-mono text-[10px] font-medium text-[#8E91A0] bg-[#F5F6FA] px-2 py-0.5 rounded-md">{tx.date}</span>
+                    </div>
+                  </motion.a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
