@@ -56,8 +56,8 @@ const education = [
 const experience = [
   {
     role: 'Soldum — Co-founder',
-    desc: 'Pre-production software for video and film. I develop features of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the content behind it. 80 sign-ups so far.',
-    period: '2026 — Present',
+    desc: 'Pre-production software for video and film. I contribute to the development of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the content behind it. 80 sign-ups so far.',
+    period: 'Sept. 2026 — Present',
     link: 'https://soldum.fr',
     linkIcon: 'web',
   },
@@ -165,16 +165,20 @@ const About: NextPage = () => (
         {/* Education + Experience — 2-col */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Row title="Education">
-            {education.map((ed, i) => (
-              <motion.div key={ed.institution}
-                initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.06 }}
-                className={`px-6 py-5 hover:bg-[#F5F6FA] transition-colors ${i < education.length - 1 ? 'border-b border-[#E5E9F2]' : ''}`}>
-                <p className="text-[15px] font-semibold text-[#1C1E23]">{ed.institution}</p>
-                <p className="text-[13px] font-medium text-[#4B4D59] mt-1 leading-snug">{ed.degree}</p>
-                <p className="font-mono text-[11px] font-medium text-[#8E91A0] bg-[#F5F6FA] px-2 py-0.5 rounded-md inline-block mt-3">{ed.period}</p>
-              </motion.div>
-            ))}
+            {/* The card is as tall as the Experience card next to it: rows share
+                that height so no gap is left under the last one. */}
+            <div className="flex flex-col h-full">
+              {education.map((ed, i) => (
+                <motion.div key={ed.institution}
+                  initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.06 }}
+                  className={`flex-auto flex flex-col justify-center items-start px-6 py-5 hover:bg-[#F5F6FA] transition-colors ${i < education.length - 1 ? 'border-b border-[#E5E9F2]' : ''}`}>
+                  <p className="text-[15px] font-semibold text-[#1C1E23]">{ed.institution}</p>
+                  <p className="text-[13px] font-medium text-[#4B4D59] mt-1 leading-snug">{ed.degree}</p>
+                  <p className="font-mono text-[11px] font-medium text-[#8E91A0] bg-[#F5F6FA] px-2 py-0.5 rounded-md inline-block mt-3">{ed.period}</p>
+                </motion.div>
+              ))}
+            </div>
           </Row>
 
           <Row title="Experience">
