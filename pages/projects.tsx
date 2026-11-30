@@ -5,7 +5,7 @@ import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaGithub as Github } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
-type Category = 'all' | 'hackathon' | 'contract';
+type Category = 'all' | 'product' | 'hackathon' | 'contract';
 
 interface Project {
   name: string;
@@ -20,6 +20,16 @@ interface Project {
 }
 
 const cards: Project[] = [
+  {
+    name: 'Soldum — Pre-production software',
+    date: '2026',
+    description: 'Software that helps with pre-production for video and film. As a co-founder I develop features of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the video and sales content behind it. 80 sign-ups so far.',
+    projectLink: 'https://soldum.fr',
+    address: 'soldum.fr',
+    network: 'Startup',
+    category: 'product',
+    stack: ['Product dev', 'Paid acquisition', 'Conversion', 'Video content'],
+  },
   {
     name: 'Echo — ETHGlobal New-York 2026',
     date: 'June 2026',
@@ -87,6 +97,7 @@ const cards: Project[] = [
 
 const tabs: { label: string; value: Category }[] = [
   { label: 'All', value: 'all' },
+  { label: 'Products', value: 'product' },
   { label: 'Hackathons', value: 'hackathon' },
   { label: 'Contracts', value: 'contract' },
 ];
@@ -110,8 +121,12 @@ const stackColors: Record<string, string> = {
   '0G Storage': '#000000',
   'KeeperHub MCP': '#FF5733',
   'ENS subnames': '#5284ff',
-  'WORLD ID': '#000000',
-  UNLINK: '#8b5cf6',
+  'World ID': '#000000',
+  Unlink: '#8b5cf6',
+  'Product dev': '#4B65FF',
+  'Paid acquisition': '#f59e0b',
+  Conversion: '#16a34a',
+  'Video content': '#ef4444',
 };
 
 const Projects: NextPage = () => {
@@ -148,7 +163,7 @@ const Projects: NextPage = () => {
     <>
       <Head>
         <title>Projects — Marius Gal</title>
-        <meta name="description" content="Marius Gal's Web3 projects: ETHGlobal hackathons, ERC-721 and ERC-20 smart contracts on Ethereum, DeFi protocols, and more." />
+        <meta name="description" content="Marius Gal's projects: Soldum, ETHGlobal hackathons, ERC-721 and ERC-20 smart contracts on Ethereum, DeFi protocols, and more." />
         <link rel="canonical" href="https://gal-marius.xyz/projects" />
         <meta property="og:url" content="https://gal-marius.xyz/projects" />
         <meta property="og:title" content="Projects — Marius Gal" />

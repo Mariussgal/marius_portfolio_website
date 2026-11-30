@@ -18,6 +18,12 @@ declare global {
 
 const recentProjects = [
   {
+    hash: 'soldum.fr',
+    name: 'Soldum — Pre-production software',
+    date: '2026',
+    href: 'https://soldum.fr',
+  },
+  {
     hash: '0xecho...2026',
     name: 'Echo — ETHGlobal New-York 2026',
     date: 'Jun 2026',
@@ -46,12 +52,6 @@ const recentProjects = [
     name: 'ERC-721 Smart Contract',
     date: 'Dec 2024',
     href: 'https://github.com/Mariussgal/ERC-721_contract_sepolia',
-  },
-  {
-    hash: '0x0000...ERC20',
-    name: 'ERC-20 Smart Contract',
-    date: 'Jul 2024',
-    href: 'https://github.com/Mariussgal/ERC20-BASE-smart-contract',
   },
 ];
 
@@ -126,7 +126,7 @@ const Home: NextPage = () => {
     <>
       <Head>
         <title>Marius Gal — Web3 Portfolio</title>
-        <meta name="description" content="Marius Gal — Engineering student passionate about blockchain and DeFi. Explore my projects, smart contracts, and NFT business card." />
+        <meta name="description" content="Marius Gal — Engineering student building Web3 and full-stack products. Co-founder of Soldum. Looking for a 4-month engineering internship from June 21, 2027." />
         <link rel="canonical" href="https://gal-marius.xyz/" />
         <meta property="og:url" content="https://gal-marius.xyz/" />
         <meta property="og:title" content="Marius Gal — Web3 Portfolio" />
@@ -230,6 +230,14 @@ const Home: NextPage = () => {
           </div>
         </div>
 
+        {/* Availability */}
+        <Link href="/about#contact"
+          className="mx-4 mt-2 bg-white rounded-[12px] p-3 flex items-center gap-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E5E9F2]/60 no-underline active:bg-gray-50 transition-colors">
+          <span className="w-2 h-2 rounded-full bg-[#4ADE80] flex-shrink-0" />
+          <span className="text-[13px] font-semibold text-[#1C1E23] flex-1">Open to a 4-month internship from June 21, 2027</span>
+          <ChevronRight size={15} className="text-[#8E91A0] flex-shrink-0" />
+        </Link>
+
         {/* Market Info */}
         <div className="mx-4 mt-2 bg-white rounded-[12px] p-3 flex items-center justify-between shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-[#E5E9F2]/60">
           <div className="flex items-center gap-2">
@@ -281,9 +289,14 @@ const Home: NextPage = () => {
               <h1 className="text-[36px] font-extrabold text-[#1C1E23] leading-tight tracking-tight">Marius Gal</h1>
               <p className="font-mono text-[12px] text-[#4B65FF] font-semibold tracking-widest uppercase mt-1">Engineering Student</p>
             </div>
+            <Link href="/about#contact"
+              className="inline-flex items-center gap-2 bg-[#EEF1FF] px-3.5 py-2 rounded-full font-mono text-[11px] font-medium text-[#4B65FF] no-underline hover:bg-[#E4E9FF] transition-colors flex-shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#27C193] flex-shrink-0" />
+              Open to a 4-month internship from June 21, 2027
+            </Link>
           </div>
           <p className="font-mono text-[13px] text-[#8E91A0] max-w-[85%] leading-relaxed mt-2">
-            Passionate about Blockchain technology and DeFi, looking out for new experiences in web3.0!
+            I build Web3 and full-stack products. Co-founder of Soldum, pre-production software for video and film, and of the web agency CNM.
           </p>
         </div>
 
