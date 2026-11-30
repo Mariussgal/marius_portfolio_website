@@ -23,7 +23,7 @@ const cards: Project[] = [
   {
     name: 'Soldum — Pre-production software',
     date: '2026',
-    description: 'Software that helps with pre-production for video and film. As a co-founder I develop features of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the video and sales content behind it. 80 sign-ups so far.',
+    description: 'Software that helps with pre-production for video and film. As a co-founder I contribute to the development of the app, run acquisition end to end (paid ads, sign-up funnel, conversion optimization) and write the video and sales content behind it. 80 sign-ups so far.',
     projectLink: 'https://soldum.fr',
     address: 'soldum.fr',
     network: 'Startup',
